@@ -1,0 +1,116 @@
+@layer reset, theme, base;
+
+@layer theme {
+  :root {
+    --surface-light: #f8f7f4;
+    --surface-dark: #0e1015;
+    --surface-elevated-light: #ffffff;
+    --surface-elevated-dark: #161922;
+
+    --ink-primary-light: #14161c;
+    --ink-primary-dark: #f2f3f7;
+    --ink-secondary-light: #4a5060;
+    --ink-secondary-dark: #a5adbe;
+
+    --accent-light: #1d4ed8;
+    --accent-dark: #60a5fa;
+    --accent-ink-light: #ffffff;
+    --accent-ink-dark: #0b1220;
+    --accent-soft-light: #e8effd;
+    --accent-soft-dark: #172542;
+
+    --border-light: #e2e4ea;
+    --border-dark: #252a38;
+
+    --grid-dot-light: rgba(20, 22, 28, 0.08);
+    --grid-dot-dark: rgba(242, 243, 247, 0.08);
+
+    --surface: var(--surface-light);
+    --surface-elevated: var(--surface-elevated-light);
+    --ink-primary: var(--ink-primary-light);
+    --ink-secondary: var(--ink-secondary-light);
+    --accent: var(--accent-light);
+    --accent-ink: var(--accent-ink-light);
+    --accent-soft: var(--accent-soft-light);
+    --border: var(--border-light);
+    --grid-dot: var(--grid-dot-light);
+
+    @media (prefers-color-scheme: dark) {
+      --surface: var(--surface-dark);
+      --surface-elevated: var(--surface-elevated-dark);
+      --ink-primary: var(--ink-primary-dark);
+      --ink-secondary: var(--ink-secondary-dark);
+      --accent: var(--accent-dark);
+      --accent-ink: var(--accent-ink-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --border: var(--border-dark);
+      --grid-dot: var(--grid-dot-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-elevated: light-dark(
+        var(--surface-elevated-light),
+        var(--surface-elevated-dark)
+      );
+      --ink-primary: light-dark(
+        var(--ink-primary-light),
+        var(--ink-primary-dark)
+      );
+      --ink-secondary: light-dark(
+        var(--ink-secondary-light),
+        var(--ink-secondary-dark)
+      );
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+      --accent-soft: light-dark(
+        var(--accent-soft-light),
+        var(--accent-soft-dark)
+      );
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --grid-dot: light-dark(var(--grid-dot-light), var(--grid-dot-dark));
+    }
+
+    --font-sans:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, sans-serif;
+    --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --radius-card: 1.5rem;
+    --radius-pill: 999px;
+
+    color-scheme: light dark;
+    accent-color: var(--accent);
+  }
+}
+
+@layer reset {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: inherit;
+    color: inherit;
+    line-height: 1.6;
+  }
+}
