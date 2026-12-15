@@ -16,7 +16,7 @@ export default function Home() {
         <section className={styles.card}>
           <p className={styles.badge}>
             <span className={styles.pulseDot} aria-hidden="true" />
-            <span>Em construção</span>
+            <span>Site no ar</span>
           </p>
 
           <h1 className={styles.title}>Estamos preparando novidades</h1>
